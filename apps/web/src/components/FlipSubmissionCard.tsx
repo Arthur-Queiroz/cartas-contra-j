@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Crown, Eye, Sparkles } from 'lucide-react';
-import { AVATARS, type JudgingSubmission } from '@jcartas/shared';
+import { type JudgingSubmission } from '@jcartas/shared';
+import { PlayerAvatar } from './PlayerAvatar';
 
 interface FlipSubmissionCardProps {
   submission: JudgingSubmission;
@@ -20,7 +21,6 @@ export function FlipSubmissionCard({
   index,
 }: FlipSubmissionCardProps) {
   const isRevealed = submission.revealed && submission.cards !== null;
-  const authorAvatar = AVATARS.find((a) => a.id === submission.playerAvatarId);
 
   return (
     <motion.div
@@ -109,7 +109,7 @@ export function FlipSubmissionCard({
           <div className="mt-4 flex items-center justify-between border-t border-zinc-900/10 pt-3">
             {submission.playerNickname ? (
               <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700">
-                <span className="text-base">{authorAvatar?.emoji ?? '🎴'}</span>
+                <PlayerAvatar avatarId={submission.playerAvatarId} size={24} />
                 <span>{submission.playerNickname}</span>
               </div>
             ) : (

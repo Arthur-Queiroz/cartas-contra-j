@@ -18,7 +18,6 @@ import {
   Wand2,
 } from 'lucide-react';
 import {
-  AVATARS,
   type HandCard,
   type PublicRoomSummary,
   type ReactionEventPayload,
@@ -26,6 +25,7 @@ import {
 } from '@jcartas/shared';
 import { Header } from '../components/Header';
 import { ProfileCard } from '../components/ProfileCard';
+import { PlayerAvatar } from '../components/PlayerAvatar';
 import { BlackCard } from '../components/BlackCard';
 import { WhiteCard } from '../components/WhiteCard';
 import { FlipSubmissionCard } from '../components/FlipSubmissionCard';
@@ -480,7 +480,6 @@ export function RoomPage() {
 
               <div className="mt-4 space-y-2.5" data-testid="lobby-players">
                 {roomState.players.map((p) => {
-                  const av = AVATARS.find((a) => a.id === p.avatarId);
                   return (
                     <motion.div
                       key={p.id}
@@ -490,8 +489,8 @@ export function RoomPage() {
                       className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-xl">
-                          {av?.emoji ?? '🎴'}
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/8 p-1">
+                          <PlayerAvatar avatarId={p.avatarId} size={32} />
                         </span>
                         <div>
                           <div className="flex items-center gap-1.5 text-sm font-semibold text-white">
@@ -715,7 +714,6 @@ export function RoomPage() {
 
             <div className="mt-6 space-y-2 text-left">
               {sortedLeaderboard.map((p, i) => {
-                const av = AVATARS.find((a) => a.id === p.avatarId);
                 return (
                   <div
                     key={p.id}
@@ -729,7 +727,7 @@ export function RoomPage() {
                       <span className="font-mono text-sm font-bold text-zinc-400">
                         #{i + 1}
                       </span>
-                      <span className="text-xl">{av?.emoji ?? '🎴'}</span>
+                      <PlayerAvatar avatarId={p.avatarId} size={28} />
                       <span className="font-semibold text-white">{p.nickname}</span>
                     </div>
                     <span className="rounded-xl bg-white/10 px-3 py-1 font-mono text-sm font-bold text-amber-300">
@@ -789,7 +787,6 @@ export function RoomPage() {
                 )}
 
                 {sortedLeaderboard.map((p) => {
-                  const av = AVATARS.find((a) => a.id === p.avatarId);
                   return (
                     <div
                       key={p.id}
@@ -801,7 +798,7 @@ export function RoomPage() {
                             : 'border-white/10 bg-white/5 text-zinc-200'
                       }`}
                     >
-                      <span>{av?.emoji ?? '🎴'}</span>
+                      <PlayerAvatar avatarId={p.avatarId} size={20} />
                       <span className="max-w-[80px] truncate font-medium">{p.nickname}</span>
                       <span className="font-mono font-bold text-cyan-300">{p.score}</span>
                     </div>
@@ -870,7 +867,6 @@ export function RoomPage() {
                       {roomState.players
                         .filter((p) => !p.isCzar && !p.isWaitingNextRound && p.isConnected)
                         .map((p) => {
-                          const av = AVATARS.find((a) => a.id === p.avatarId);
                           return (
                             <motion.div
                               key={p.id}
@@ -881,7 +877,7 @@ export function RoomPage() {
                                   : 'border-white/10 bg-white/[0.02]'
                               }`}
                             >
-                              <span className="text-2xl">{av?.emoji ?? '🎴'}</span>
+                              <PlayerAvatar avatarId={p.avatarId} size={36} />
                               <span className="mt-1.5 text-xs font-semibold text-white truncate max-w-full">
                                 {p.nickname}
                               </span>

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Dices, Sparkles } from 'lucide-react';
 import { AVATARS } from '@jcartas/shared';
 import { sound } from '../lib/sound';
+import { PlayerAvatar } from './PlayerAvatar';
 
 const FUN_NICKNAMES = [
   'MestreDoCaos',
@@ -95,16 +96,16 @@ export function ProfileCard({
               }`}
             >
               <AnimatePresence mode="wait">
-                <motion.span
+                <motion.div
                   key={currentAvatar.id}
                   initial={{ scale: 0.45, rotate: -18, opacity: 0 }}
                   animate={{ scale: 1, rotate: 0, opacity: 1 }}
                   exit={{ scale: 0.45, rotate: 18, opacity: 0 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                  className={compact ? 'text-5xl select-none' : 'text-6xl select-none'}
+                  className="flex items-center justify-center"
                 >
-                  {currentAvatar.emoji}
-                </motion.span>
+                  <PlayerAvatar avatarId={currentAvatar.id} size={compact ? 72 : 84} />
+                </motion.div>
               </AnimatePresence>
             </motion.div>
 
@@ -157,14 +158,14 @@ export function ProfileCard({
                   onAvatarChange(av.id);
                 }}
                 title={av.label}
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-base transition cursor-pointer ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full p-1 transition cursor-pointer ${
                   active
                     ? 'scale-115 bg-white/15 ring-2 shadow-md'
-                    : 'bg-white/[0.04] opacity-65 hover:opacity-100 hover:bg-white/10'
+                    : 'bg-white/[0.04] opacity-70 hover:opacity-100 hover:bg-white/10'
                 }`}
                 style={active ? { boxShadow: `0 0 0 2px ${av.color}` } : undefined}
               >
-                {av.emoji}
+                <PlayerAvatar avatarId={av.id} size={26} />
               </button>
             );
           })}
