@@ -51,7 +51,7 @@ export function saveProfile(profile: SavedProfile): void {
 
 export function loadRoomSession(code: string): string | null {
   try {
-    return localStorage.getItem(`${SESSION_PREFIX}${code.toUpperCase()}`);
+    return sessionStorage.getItem(`${SESSION_PREFIX}${code.toUpperCase()}`);
   } catch {
     return null;
   }
@@ -59,7 +59,7 @@ export function loadRoomSession(code: string): string | null {
 
 export function saveRoomSession(code: string, token: string): void {
   try {
-    localStorage.setItem(`${SESSION_PREFIX}${code.toUpperCase()}`, token);
+    sessionStorage.setItem(`${SESSION_PREFIX}${code.toUpperCase()}`, token);
   } catch {
     // ignore
   }
@@ -67,7 +67,7 @@ export function saveRoomSession(code: string, token: string): void {
 
 export function clearRoomSession(code: string): void {
   try {
-    localStorage.removeItem(`${SESSION_PREFIX}${code.toUpperCase()}`);
+    sessionStorage.removeItem(`${SESSION_PREFIX}${code.toUpperCase()}`);
   } catch {
     // ignore
   }

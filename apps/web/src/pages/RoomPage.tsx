@@ -530,7 +530,11 @@ export function RoomPage() {
                             )}
                           </div>
                           <div className="text-[11px] text-zinc-400">
-                            {p.isHost ? 'Criador da sala' : 'Pronto para jogar'}
+                            {!p.isConnected
+                              ? 'Desconectado...'
+                              : p.isHost
+                                ? 'Criador da sala'
+                                : 'Pronto para jogar'}
                           </div>
                         </div>
                       </div>

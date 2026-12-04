@@ -358,6 +358,25 @@ export class RoomManager {
     this.ensureHost(room);
     this.broadcastRoomState(room);
 
+    // In LOBBY, clean up disconnected players after 10s so ghosts don't linger
+    if (room.phase === 'LOBBY') {
+      setTimeout(() => {
+        const current = this.rooms.get(ref.code);
+        if (!current || current.phase !== 'LOBBY') return;
+        const idx = current.players.findIndex((x) => x.id === player.id && !x.isConnected);
+        if (idx !== -1) {
+          current.players.splice(idx, 1);
+          if (current.players.filter((x) => x.isConnected).length === 0) {
+            this.clearTimer(current);
+            this.rooms.delete(current.code);
+            return;
+          }
+          this.ensureHost(current);
+          this.broadcastRoomState(current);
+        }
+      }, 10_000);
+    }
+
     // If Czar disconnected during JUDGING or SELECTING, give 15s grace then advance
     if (
       (room.phase === 'JUDGING' || room.phase === 'SELECTING') &&
