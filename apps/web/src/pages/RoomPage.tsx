@@ -544,7 +544,7 @@ export function RoomPage() {
                 <div className="mt-6">
                   <button
                     type="button"
-                    disabled={connectedPlayers.length < 3}
+                    disabled={connectedPlayers.length < 2}
                     onClick={() =>
                       getSocket().emit('room:startGame', (res) => {
                         if (res && !res.ok && res.error) setError(res.error);
@@ -554,8 +554,8 @@ export function RoomPage() {
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 py-3.5 font-display text-sm font-bold text-white shadow-lg shadow-violet-600/30 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
                   >
                     <Play className="h-4 w-4 fill-current" />
-                    {connectedPlayers.length < 3
-                      ? `Aguardando jogadores (${connectedPlayers.length}/3 mín.)`
+                    {connectedPlayers.length < 2
+                      ? `Aguardando jogadores (${connectedPlayers.length}/2 mín.)`
                       : 'Iniciar Partida'}
                   </button>
                 </div>

@@ -457,8 +457,8 @@ export class RoomManager {
     }
 
     const connected = room.players.filter((p) => p.isConnected);
-    if (connected.length < 3) {
-      return { ok: false, error: 'São necessários pelo menos 3 jogadores para começar.' };
+    if (connected.length < 2) {
+      return { ok: false, error: 'São necessários pelo menos 2 jogadores para começar.' };
     }
 
     if (room.settings.selectedDeckIds.length === 0) {
@@ -634,7 +634,8 @@ export class RoomManager {
     // Reveal all submissions at round end
     for (const s of room.submissions) s.revealed = true;
 
-    const winner = room.players.find((p) => p.id === sub.playerId);
+    const isBot = sub.playerId === '__BOT__';
+    const winner = isBot ? undefined : room.players.find((p) => p.id === sub.playerId);
     if (winner) {
       winner.score += 1;
     }
@@ -642,8 +643,8 @@ export class RoomManager {
     room.roundWinner = {
       submissionId: sub.submissionId,
       playerId: sub.playerId,
-      playerNickname: winner?.nickname ?? 'Jogador',
-      playerAvatarId: winner?.avatarId ?? 'fox',
+      playerNickname: isBot ? 'Bot Caos' : (winner?.nickname ?? 'Jogador'),
+      playerAvatarId: isBot ? 'robot' : (winner?.avatarId ?? 'fox'),
       cards: sub.cards,
     };
 
@@ -748,7 +749,7 @@ export class RoomManager {
     this.clearTimer(room);
 
     const activePlayers = room.players.filter((p) => p.isConnected);
-    if (activePlayers.length < 3) {
+    if (activePlayers.length < 2) {
       room.phase = 'LOBBY';
       room.currentBlackCard = null;
       room.submissions = [];
@@ -756,7 +757,7 @@ export class RoomManager {
       room.phaseEndsAt = null;
       this.io.to(room.code).emit('room:toast', {
         type: 'warning',
-        message: 'Jogadores insuficientes (mínimo 3). Voltando ao lobby.',
+        message: 'Jogadores insuficientes (mínimo 2). Voltando ao lobby.',
       });
       this.broadcastRoomState(room);
       return;
@@ -903,6 +904,32 @@ export class RoomManager {
     this.clearTimer(room);
     room.phase = 'JUDGING';
     room.phaseEndsAt = null;
+
+    // In 2-player mode (only 1 human submission), add a random "Bot Caos" submission
+    // so the Czar always has at least 2 cards to flip and choose between.
+    if (room.submissions.length === 1 && room.currentBlackCard) {
+      const botCards: SubmittedCardItem[] = [];
+      for (let i = 0; i < room.currentBlackCard.pick; i++) {
+        if (room.whiteDrawPile.length === 0 && room.whiteDiscardPile.length > 0) {
+          room.whiteDrawPile = shuffle(room.whiteDiscardPile);
+          room.whiteDiscardPile = [];
+        }
+        const drawn = room.whiteDrawPile.pop();
+        if (drawn) {
+          room.whiteDiscardPile.push(drawn);
+          botCards.push({ text: drawn.text, isBlank: false });
+        }
+      }
+      if (botCards.length === room.currentBlackCard.pick) {
+        room.submissions.push({
+          submissionId: randomId('sub'),
+          playerId: '__BOT__',
+          cards: botCards,
+          revealed: false,
+        });
+      }
+    }
+
     room.submissions = shuffle(room.submissions);
 
     if (room.submissions.length === 0) {
@@ -969,7 +996,8 @@ export class RoomManager {
         (room.phase === 'JUDGING' && s.revealed);
 
       const showAuthor = room.phase === 'ROUND_END' || room.phase === 'GAME_OVER';
-      const author = showAuthor
+      const isBot = s.playerId === '__BOT__';
+      const author = showAuthor && !isBot
         ? room.players.find((p) => p.id === s.playerId)
         : undefined;
 
@@ -978,8 +1006,8 @@ export class RoomManager {
         revealed: s.revealed,
         cards: showCards ? s.cards : null,
         playerId: showAuthor ? s.playerId : undefined,
-        playerNickname: author?.nickname,
-        playerAvatarId: author?.avatarId,
+        playerNickname: showAuthor ? (isBot ? 'Bot Caos' : author?.nickname) : undefined,
+        playerAvatarId: showAuthor ? (isBot ? 'robot' : author?.avatarId) : undefined,
         isWinner: room.roundWinner?.submissionId === s.submissionId,
       };
     });
