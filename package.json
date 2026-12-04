@@ -1,0 +1,22 @@
+{
+  "name": "cartas-contra-j",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @jcartas/server\" \"npm run dev -w @jcartas/web\"",
+    "build": "npm run build -w @jcartas/shared && npm run build -w @jcartas/web && npm run build -w @jcartas/server",
+    "typecheck": "npm run typecheck -w @jcartas/shared && npm run typecheck -w @jcartas/server && npm run typecheck -w @jcartas/web",
+    "start": "node apps/server/dist/index.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}
