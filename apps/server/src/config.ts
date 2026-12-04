@@ -12,6 +12,7 @@ export const config = {
     path.resolve(__dirname, '../../../data/jcartas.db'),
   adminUsername: process.env.ADMIN_USERNAME ?? 'admin',
   adminPassword: process.env.ADMIN_PASSWORD ?? 'admin123',
+  adminUsersRaw: process.env.ADMIN_USERS ?? '',
   sessionSecret:
     process.env.SESSION_SECRET ?? 'dev-secret-change-in-production-jcartas',
   webDistDir:

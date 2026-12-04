@@ -19,11 +19,33 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+function getAdminAccounts(): Array<{ username: string; password: string }> {
+  const accounts: Array<{ username: string; password: string }> = [
+    { username: config.adminUsername, password: config.adminPassword },
+  ];
+
+  if (config.adminUsersRaw.trim()) {
+    for (const entry of config.adminUsersRaw.split(/[\n,]+/)) {
+      const idx = entry.indexOf(':');
+      if (idx <= 0) continue;
+      const u = entry.slice(0, idx).trim();
+      const p = entry.slice(idx + 1);
+      if (u && p) accounts.push({ username: u, password: p });
+    }
+  }
+
+  return accounts;
+}
+
 export function verifyAdminCredentials(username: string, password: string): boolean {
-  return (
-    safeEqual(username.trim(), config.adminUsername) &&
-    safeEqual(password, config.adminPassword)
-  );
+  const trimmed = username.trim();
+  let matched = false;
+  for (const acc of getAdminAccounts()) {
+    const uOk = safeEqual(trimmed, acc.username);
+    const pOk = safeEqual(password, acc.password);
+    if (uOk && pOk) matched = true;
+  }
+  return matched;
 }
 
 export function createAdminToken(username: string): string {

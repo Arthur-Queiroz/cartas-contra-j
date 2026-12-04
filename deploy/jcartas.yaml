@@ -56,6 +56,8 @@ spec:
       value: "arthur"
     - name: ADMIN_PASSWORD
       fromSecret: admin-password
+    - name: ADMIN_USERS
+      fromSecret: admin-users
     - name: SESSION_SECRET
       fromSecret: session-secret
   deployment:
