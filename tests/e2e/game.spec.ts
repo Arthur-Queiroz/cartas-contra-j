@@ -173,6 +173,17 @@ test.describe('Cartas Contra J — E2E', () => {
 
     await expect(page.getByText('Playwright passando de primeira.')).toBeVisible();
 
+    // Add and delete a temporary card to verify DELETE works cleanly
+    await page.getByTestId('card-type-white').click();
+    await page.getByTestId('new-card-text').fill('Carta temporaria para apagar');
+    await page.getByTestId('add-card-submit').click();
+    await expect(page.getByText('Carta temporaria para apagar')).toBeVisible();
+    await page
+      .locator('div', { hasText: /^Carta temporaria para apagar$/ })
+      .getByTitle('Remover carta')
+      .click();
+    await expect(page.getByText('Carta temporaria para apagar')).toHaveCount(0);
+
     // Create a room and verify the new custom deck is selectable in lobby
     await page.goto('/');
     await page.getByTestId('nickname-input').fill('TesterAdmin');

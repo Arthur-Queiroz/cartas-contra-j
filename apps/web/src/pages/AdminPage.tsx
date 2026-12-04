@@ -162,8 +162,14 @@ export function AdminPage() {
 
   const handleDeleteCard = async (cardId: number) => {
     if (!selectedDeck) return;
-    await api.adminDeleteCard(cardId);
-    await loadDecks(selectedDeck.id);
+    setErrorMsg(null);
+    try {
+      await api.adminDeleteCard(cardId);
+      setStatusMsg('Carta removida.');
+      await loadDecks(selectedDeck.id);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Erro ao remover carta.');
+    }
   };
 
   const handleImport = async (e: React.FormEvent) => {
