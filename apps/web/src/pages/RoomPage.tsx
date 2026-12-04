@@ -25,6 +25,7 @@ import {
   type RoomStatePayload,
 } from '@jcartas/shared';
 import { Header } from '../components/Header';
+import { ProfileCard } from '../components/ProfileCard';
 import { BlackCard } from '../components/BlackCard';
 import { WhiteCard } from '../components/WhiteCard';
 import { FlipSubmissionCard } from '../components/FlipSubmissionCard';
@@ -365,43 +366,15 @@ export function RoomPage() {
                 )}
 
                 <form onSubmit={handleDirectJoin} className="mt-5 space-y-4">
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                      Seu Apelido
-                    </label>
-                    <input
-                      type="text"
-                      value={nickname}
-                      onChange={(e) => setNickname(e.target.value)}
-                      maxLength={20}
-                      autoFocus
-                      placeholder="Como devemos te chamar?"
-                      data-testid="direct-join-nickname"
-                      className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm text-white outline-none focus:border-violet-400"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                      Avatar
-                    </label>
-                    <div className="grid grid-cols-6 gap-2">
-                      {AVATARS.map((av) => (
-                        <button
-                          key={av.id}
-                          type="button"
-                          onClick={() => setAvatarId(av.id)}
-                          className={`flex h-10 items-center justify-center rounded-xl text-lg transition cursor-pointer ${
-                            avatarId === av.id
-                              ? 'bg-violet-500/25 ring-2 ring-cyan-400'
-                              : 'border border-white/10 bg-white/5 hover:bg-white/10'
-                          }`}
-                        >
-                          {av.emoji}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  <ProfileCard
+                    nickname={nickname}
+                    avatarId={avatarId}
+                    onNicknameChange={setNickname}
+                    onAvatarChange={setAvatarId}
+                    inputTestId="direct-join-nickname"
+                    autoFocus
+                    compact
+                  />
 
                   {roomMeta.hasPassword && (
                     <div>

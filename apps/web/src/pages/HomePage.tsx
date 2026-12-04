@@ -12,8 +12,9 @@ import {
   ArrowRight,
   KeyRound,
 } from 'lucide-react';
-import { AVATARS, type PublicRoomSummary } from '@jcartas/shared';
+import { type PublicRoomSummary } from '@jcartas/shared';
 import { Header } from '../components/Header';
+import { ProfileCard } from '../components/ProfileCard';
 import { api } from '../lib/api';
 import { getSocket, loadProfile, saveProfile, saveRoomSession } from '../lib/socket';
 
@@ -218,53 +219,21 @@ export function HomePage() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left column: Profile + Create Room */}
           <div className="space-y-6 lg:col-span-5">
-            {/* Profile Card */}
+            {/* Profile Card — Gartic Phone style */}
             <section className="glass-panel rounded-3xl p-6">
-              <h2 className="font-display text-lg font-bold text-white">Seu Perfil</h2>
-              <p className="mt-1 text-xs text-zinc-400">
-                Sem cadastro. Escolha um apelido e avatar para entrar na mesa.
-              </p>
-
-              <div className="mt-4">
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Apelido
-                </label>
-                <input
-                  type="text"
-                  value={nickname}
-                  onChange={(e) => setNickname(e.target.value)}
-                  maxLength={20}
-                  placeholder="Ex: Arthur, MestreJ..."
-                  data-testid="nickname-input"
-                  className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/30"
-                />
+              <div className="mb-4 text-center">
+                <h2 className="font-display text-lg font-bold text-white">Seu Personagem</h2>
+                <p className="mt-0.5 text-xs text-zinc-400">
+                  Sem cadastro — escolha seu avatar e apelido para entrar na mesa.
+                </p>
               </div>
-
-              <div className="mt-4">
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Avatar
-                </label>
-                <div className="grid grid-cols-6 gap-2">
-                  {AVATARS.map((av) => {
-                    const active = avatarId === av.id;
-                    return (
-                      <button
-                        key={av.id}
-                        type="button"
-                        onClick={() => setAvatarId(av.id)}
-                        title={av.label}
-                        className={`flex h-11 items-center justify-center rounded-xl text-xl transition cursor-pointer ${
-                          active
-                            ? 'bg-violet-500/25 ring-2 ring-cyan-400 scale-105 shadow-lg shadow-cyan-500/20'
-                            : 'border border-white/10 bg-white/5 hover:bg-white/10'
-                        }`}
-                      >
-                        {av.emoji}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <ProfileCard
+                nickname={nickname}
+                avatarId={avatarId}
+                onNicknameChange={setNickname}
+                onAvatarChange={setAvatarId}
+                inputTestId="nickname-input"
+              />
             </section>
 
             {/* Create Room Card */}
